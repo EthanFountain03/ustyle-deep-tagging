@@ -1,0 +1,719 @@
+{
+ "config": {
+  "img": 128,
+  "batch": 256,
+  "epochs": 4,
+  "min_count": 20,
+  "heads": [
+   "articleType",
+   "masterCategory",
+   "baseColour",
+   "usage",
+   "season"
+  ]
+ },
+ "data": {
+  "n": 44072,
+  "train": 30850,
+  "val": 6611,
+  "test": 6611,
+  "n_classes": {
+   "articleType": 87,
+   "masterCategory": 7,
+   "baseColour": 43,
+   "usage": 8,
+   "season": 4
+  }
+ },
+ "runs": {
+  "cnn_scratch": {
+   "arch": "cnn",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.6855241264559068,
+     "macro_f1": 0.2881712512038437
+    },
+    "masterCategory": {
+     "acc": 0.9717138103161398,
+     "macro_f1": 0.5517631375362552
+    },
+    "baseColour": {
+     "acc": 0.6313719558311904,
+     "macro_f1": 0.21838663227862887
+    },
+    "usage": {
+     "acc": 0.862199364695205,
+     "macro_f1": 0.33164289532711416
+    },
+    "season": {
+     "acc": 0.6740281349266374,
+     "macro_f1": 0.6753319238404222
+    }
+   },
+   "params_M": 1.211509,
+   "cpu_ms": 18.994281399996755,
+   "train_min": 1.4652915636698405
+  },
+  "resnet18_ref": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8476781122371805,
+     "macro_f1": 0.6173684096876964
+    },
+    "masterCategory": {
+     "acc": 0.9924368476781122,
+     "macro_f1": 0.5671755176001756
+    },
+    "baseColour": {
+     "acc": 0.6800786567841476,
+     "macro_f1": 0.3081318205504211
+    },
+    "usage": {
+     "acc": 0.9130237482982907,
+     "macro_f1": 0.4143295330783686
+    },
+    "season": {
+     "acc": 0.7428528210558161,
+     "macro_f1": 0.7552966107228282
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 26.78955156666613,
+   "train_min": 0.8704698204994201
+  },
+  "deit_tiny": {
+   "arch": "deit_tiny",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.834366964150658,
+     "macro_f1": 0.5856118977207836
+    },
+    "masterCategory": {
+     "acc": 0.9904704280744214,
+     "macro_f1": 0.5658699003276878
+    },
+    "baseColour": {
+     "acc": 0.6782635002268945,
+     "macro_f1": 0.29674581143617845
+    },
+    "usage": {
+     "acc": 0.9086371199515958,
+     "macro_f1": 0.40706322606135203
+    },
+    "season": {
+     "acc": 0.7192557858115263,
+     "macro_f1": 0.7316411027873729
+    }
+   },
+   "params_M": 5.527829,
+   "cpu_ms": 18.069582533333534,
+   "train_min": 0.9783683737119039
+  },
+  "abl[reference (Adam, dropout, aug)]s1": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 1,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8513084253516866,
+     "macro_f1": 0.6138058834112214
+    },
+    "masterCategory": {
+     "acc": 0.9921343215852367,
+     "macro_f1": 0.567246672834133
+    },
+    "baseColour": {
+     "acc": 0.6800786567841476,
+     "macro_f1": 0.30366704095275526
+    },
+    "usage": {
+     "acc": 0.9118136439267887,
+     "macro_f1": 0.414415781355135
+    },
+    "season": {
+     "acc": 0.747239449402511,
+     "macro_f1": 0.7581227006916886
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 26.651694000001193,
+   "train_min": 0.8649957259496053
+  },
+  "abl[reference (Adam, dropout, aug)]s2": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 2,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8510058992588111,
+     "macro_f1": 0.6181973620056785
+    },
+    "masterCategory": {
+     "acc": 0.991378006353048,
+     "macro_f1": 0.5666545323469476
+    },
+    "baseColour": {
+     "acc": 0.6800786567841476,
+     "macro_f1": 0.3013289089111014
+    },
+    "usage": {
+     "acc": 0.9142338526697927,
+     "macro_f1": 0.41554408452151637
+    },
+    "season": {
+     "acc": 0.7469369233096355,
+     "macro_f1": 0.7594120290993467
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 26.611890666667176,
+   "train_min": 0.8650143106778463
+  },
+  "abl[SGD+momentum]s0": {
+   "arch": "resnet18",
+   "opt": "sgd",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8451066404477386,
+     "macro_f1": 0.5841323219200918
+    },
+    "masterCategory": {
+     "acc": 0.9907729541672969,
+     "macro_f1": 0.5660294335510371
+    },
+    "baseColour": {
+     "acc": 0.6770533958553925,
+     "macro_f1": 0.3022619659986584
+    },
+    "usage": {
+     "acc": 0.9106035395552866,
+     "macro_f1": 0.4107404248413695
+    },
+    "season": {
+     "acc": 0.7293904099228559,
+     "macro_f1": 0.7428914219581303
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 25.181726100000407,
+   "train_min": 0.8549706856409709
+  },
+  "abl[SGD+momentum]s1": {
+   "arch": "resnet18",
+   "opt": "sgd",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 1,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8419301164725458,
+     "macro_f1": 0.5941798573358047
+    },
+    "masterCategory": {
+     "acc": 0.9906216911208592,
+     "macro_f1": 0.5655773831979181
+    },
+    "baseColour": {
+     "acc": 0.6731205566480108,
+     "macro_f1": 0.302020049018108
+    },
+    "usage": {
+     "acc": 0.9087883829980336,
+     "macro_f1": 0.4118724113938132
+    },
+    "season": {
+     "acc": 0.7283315685977916,
+     "macro_f1": 0.7391140722231615
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 23.24178163333575,
+   "train_min": 0.8524805506070455
+  },
+  "abl[SGD+momentum]s2": {
+   "arch": "resnet18",
+   "opt": "sgd",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": false,
+   "seed": 2,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8428376947511723,
+     "macro_f1": 0.5769764451093325
+    },
+    "masterCategory": {
+     "acc": 0.9916805324459235,
+     "macro_f1": 0.5664381410072356
+    },
+    "baseColour": {
+     "acc": 0.676750869762517,
+     "macro_f1": 0.2932699259915404
+    },
+    "usage": {
+     "acc": 0.9098472243230978,
+     "macro_f1": 0.4098186324984807
+    },
+    "season": {
+     "acc": 0.7259113598547875,
+     "macro_f1": 0.7364229695499801
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 25.466196900000188,
+   "train_min": 0.8530349016189576
+  },
+  "abl[no dropout]s0": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.0,
+   "aug": true,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8549387384661927,
+     "macro_f1": 0.634626702779861
+    },
+    "masterCategory": {
+     "acc": 0.9928906368174255,
+     "macro_f1": 0.5674090452846441
+    },
+    "baseColour": {
+     "acc": 0.6838602329450915,
+     "macro_f1": 0.31997962112695943
+    },
+    "usage": {
+     "acc": 0.915292693994857,
+     "macro_f1": 0.4156388884017572
+    },
+    "season": {
+     "acc": 0.7442141884737559,
+     "macro_f1": 0.7581100688420771
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 24.301141833332924,
+   "train_min": 0.8640172998110454
+  },
+  "abl[no dropout]s1": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.0,
+   "aug": true,
+   "weighted": false,
+   "seed": 1,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.854182423234004,
+     "macro_f1": 0.634272982238995
+    },
+    "masterCategory": {
+     "acc": 0.9921343215852367,
+     "macro_f1": 0.5668332169068007
+    },
+    "baseColour": {
+     "acc": 0.6840114959915292,
+     "macro_f1": 0.31894182998977816
+    },
+    "usage": {
+     "acc": 0.9143851157162305,
+     "macro_f1": 0.415816451736032
+    },
+    "season": {
+     "acc": 0.749054605959764,
+     "macro_f1": 0.7609082528965265
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 25.429196700000983,
+   "train_min": 0.8622398177782694
+  },
+  "abl[no dropout]s2": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.0,
+   "aug": true,
+   "weighted": false,
+   "seed": 2,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8538798971411284,
+     "macro_f1": 0.6502631036084988
+    },
+    "masterCategory": {
+     "acc": 0.9918317954923612,
+     "macro_f1": 0.5674701736697917
+    },
+    "baseColour": {
+     "acc": 0.683557706852216,
+     "macro_f1": 0.3140598683792389
+    },
+    "usage": {
+     "acc": 0.914687641809106,
+     "macro_f1": 0.41665599796512026
+    },
+    "season": {
+     "acc": 0.7513235516563304,
+     "macro_f1": 0.7634085935917136
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 34.16949066666651,
+   "train_min": 0.8832303325335185
+  },
+  "abl[no augmentation]s0": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": false,
+   "weighted": false,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8658296778097111,
+     "macro_f1": 0.6469764895415384
+    },
+    "masterCategory": {
+     "acc": 0.9933444259567388,
+     "macro_f1": 0.5677769362893367
+    },
+    "baseColour": {
+     "acc": 0.6876418091060355,
+     "macro_f1": 0.3053201656303347
+    },
+    "usage": {
+     "acc": 0.9199818484344274,
+     "macro_f1": 0.4224806075145693
+    },
+    "season": {
+     "acc": 0.7761306912721222,
+     "macro_f1": 0.7837058686430891
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 26.496858333333268,
+   "train_min": 0.8181144158045451
+  },
+  "abl[no augmentation]s1": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": false,
+   "weighted": false,
+   "seed": 1,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8650733625775223,
+     "macro_f1": 0.6516429439450122
+    },
+    "masterCategory": {
+     "acc": 0.9933444259567388,
+     "macro_f1": 0.5679428882256568
+    },
+    "baseColour": {
+     "acc": 0.6850703373165935,
+     "macro_f1": 0.3047425145672045
+    },
+    "usage": {
+     "acc": 0.9172591135985478,
+     "macro_f1": 0.41927029740077887
+    },
+    "season": {
+     "acc": 0.7729541672969293,
+     "macro_f1": 0.7816922150884577
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 24.481695899999067,
+   "train_min": 0.8149874925613403
+  },
+  "abl[no augmentation]s2": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": false,
+   "weighted": false,
+   "seed": 2,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8637119951595825,
+     "macro_f1": 0.6558539719133852
+    },
+    "masterCategory": {
+     "acc": 0.991983058538799,
+     "macro_f1": 0.5671457415057034
+    },
+    "baseColour": {
+     "acc": 0.6900620178490395,
+     "macro_f1": 0.3085648642709703
+    },
+    "usage": {
+     "acc": 0.9189230071093631,
+     "macro_f1": 0.42177615769434185
+    },
+    "season": {
+     "acc": 0.7732566933898049,
+     "macro_f1": 0.7800977001310974
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 23.92231770000611,
+   "train_min": 0.8157078584035238
+  },
+  "abl[class-weighted CE]s0": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": true,
+   "seed": 0,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8544849493268795,
+     "macro_f1": 0.7456471164149677
+    },
+    "masterCategory": {
+     "acc": 0.9927393737709878,
+     "macro_f1": 0.5678734211839607
+    },
+    "baseColour": {
+     "acc": 0.6752382392981394,
+     "macro_f1": 0.294314105641534
+    },
+    "usage": {
+     "acc": 0.9122674330661019,
+     "macro_f1": 0.4124366223871098
+    },
+    "season": {
+     "acc": 0.7408864014521253,
+     "macro_f1": 0.754445812296039
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 24.160196499997255,
+   "train_min": 0.8622201442718506
+  },
+  "abl[class-weighted CE]s1": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": true,
+   "seed": 1,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8537286340946907,
+     "macro_f1": 0.7582679302689403
+    },
+    "masterCategory": {
+     "acc": 0.9930418998638633,
+     "macro_f1": 0.5678146224635412
+    },
+    "baseColour": {
+     "acc": 0.6788685524126455,
+     "macro_f1": 0.30730539424598113
+    },
+    "usage": {
+     "acc": 0.9087883829980336,
+     "macro_f1": 0.41082179941273445
+    },
+    "season": {
+     "acc": 0.7443654515201936,
+     "macro_f1": 0.755550371152992
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 26.123403133336375,
+   "train_min": 0.8611741820971172
+  },
+  "abl[class-weighted CE]s2": {
+   "arch": "resnet18",
+   "opt": "adam",
+   "dropout": 0.2,
+   "aug": true,
+   "weighted": true,
+   "seed": 2,
+   "epochs": 4,
+   "test": {
+    "articleType": {
+     "acc": 0.8544849493268795,
+     "macro_f1": 0.7354257366960485
+    },
+    "masterCategory": {
+     "acc": 0.991983058538799,
+     "macro_f1": 0.5674713278813879
+    },
+    "baseColour": {
+     "acc": 0.6772046589018302,
+     "macro_f1": 0.2943977666925693
+    },
+    "usage": {
+     "acc": 0.9139313265769172,
+     "macro_f1": 0.4154678205915737
+    },
+    "season": {
+     "acc": 0.7436091362880048,
+     "macro_f1": 0.7548552195910911
+    }
+   },
+   "params_M": 11.252949,
+   "cpu_ms": 27.098664733330224,
+   "train_min": 0.8643472194671631
+  }
+ },
+ "ablation_seeds": [
+  0,
+  1,
+  2
+ ],
+ "ablations": {
+  "reference (Adam, dropout, aug)": {
+   "articleType_acc": [
+    0.8499974789492261,
+    0.0016446837523622323
+   ],
+   "articleType_macro_f1": [
+    0.6164572183681988,
+    0.00190507624990699
+   ],
+   "baseColour_acc": [
+    0.6800786567841476,
+    0.0
+   ],
+   "baseColour_macro_f1": [
+    0.30437592347142595,
+    0.002822149005286034
+   ]
+  },
+  "SGD+momentum": {
+   "articleType_acc": [
+    0.8432914838904856,
+    0.0013359190540504974
+   ],
+   "articleType_macro_f1": [
+    0.585096208121743,
+    0.007056257531004333
+   ],
+   "baseColour_acc": [
+    0.6756416074219734,
+    0.001786925341266509
+   ],
+   "baseColour_macro_f1": [
+    0.2991839803361023,
+    0.0041830339905538335
+   ]
+  },
+  "no dropout": {
+   "articleType_acc": [
+    0.8543336862804417,
+    0.00044530635135016583
+   ],
+   "articleType_macro_f1": [
+    0.6397209295424516,
+    0.00745584133792141
+   ],
+   "baseColour_acc": [
+    0.6838098119296122,
+    0.00018865816501658538
+   ],
+   "baseColour_macro_f1": [
+    0.31766043983199216,
+    0.0025809996384978926
+   ]
+  },
+  "no augmentation": {
+   "articleType_acc": [
+    0.8648716785156053,
+    0.0008762238288197827
+   ],
+   "articleType_macro_f1": [
+    0.651491135133312,
+    0.0036258063702754597
+   ],
+   "baseColour_acc": [
+    0.6875913880905561,
+    0.0020381569032832322
+   ],
+   "baseColour_macro_f1": [
+    0.3062091814895032,
+    0.001682329974144858
+   ]
+  },
+  "class-weighted CE": {
+   "articleType_acc": [
+    0.8542328442494832,
+    0.00035653041959690765
+   ],
+   "articleType_macro_f1": [
+    0.7464469277933188,
+    0.009342420296192719
+   ],
+   "baseColour_acc": [
+    0.6771038168708717,
+    0.0014837834890901174
+   ],
+   "baseColour_macro_f1": [
+    0.29867242219336143,
+    0.006104528627112238
+   ]
+  }
+ },
+ "retrieval": {
+  "ImageNet ResNet-18 (no fashion training)": {
+   "P@5": 0.23055514415117206,
+   "P@10": 0.20591439250160717
+  },
+  "Fine-tuned classifier features": {
+   "P@5": 0.43469975716298476,
+   "P@10": 0.41076993444578636
+  },
+  "Triplet-loss embedding": {
+   "P@5": 0.4082287148040139,
+   "P@10": 0.3825744965887524
+  }
+ }
+}
